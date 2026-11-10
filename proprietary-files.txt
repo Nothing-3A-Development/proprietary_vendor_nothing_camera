@@ -1,0 +1,23 @@
+# Nothing Camera for Nothing Phone (3a) / (3a) Pro (asteroids)
+# All files are from stock Nothing OS 5 C5.0-261023-2146 (A059P).
+#
+# This repo carries the Nothing Camera app side only. The camera HAL/provider,
+# INtCamService (vendor.noth.hardware.camera), its nodes, the ArcSoft/Morpho/QNN
+# algorithm libs and the vendor.qti.camera.postproc lib are shipped by the device
+# vendor (proprietary_vendor_nothing_asteroids), see README.md.
+
+# App
+system_ext/etc/permissions/privapp-permissions-NTCamera.xml|a94c8cd6ab96851f6911e5df697cdb0e32fe0d4c
+system_ext/priv-app/NTCamera/NTCamera.apk|7650f7ab9c59a0428a48f7d763d6fddeb86ca9e7|9207df30066c52733155fadfa7628c6bc9d4784d
+
+# App - system libs and configs
+system/etc/morpho_image_refiner_tuning_params.xml|e86ad1aef07ad730f2e990777f36441ba20af9b8
+system/lib64/libcamera_client.so:system_ext/lib64/libntcam_client.so;FIX_SONAME|135798ae960ec158ccab1948b3a6f1c1cac99eaf|b92e8ad6514ba913eab43267aa43096c3de6575e
+system_ext/lib64/libofflineproc_jni.so|bb8266e6830b2bb11c5531f6d4508c1479f89831|b9d47e574037bb92129390919a9698b6a8140c64
+
+# App - vendor libs only Nothing Camera loads (stock /vendor/etc/public.libraries.txt)
+vendor/lib64/libcameradecision.so|fc8874ad37130a2b89cab50d6a8eca54153ed5f1
+
+# Camera extensions (CameraX advanced extender, Nothing implementation)
+system_ext/etc/permissions/advancedSample_camera_extensions.xml|c3c32c0a49cbfa6c65a4b13e17efbc5069297789
+system_ext/framework/androidx.camera.extensions.impl.advanced.jar|f19bad315262d726616aa2aee9ecffd1f272720b
